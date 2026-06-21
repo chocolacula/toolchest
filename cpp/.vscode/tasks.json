@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "xmake: build tests",
+      "type": "shell",
+      "command": "xmake",
+      "args": [
+        "build",
+        "-g",
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/engine"
+      },
+      "problemMatcher": "$gcc",
+      "group": "build"
+    }
+  ]
+}

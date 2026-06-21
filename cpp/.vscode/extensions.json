@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "tboox.xmake-vscode",
+    "vadimcn.vscode-lldb",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "matepek.vscode-catch2-test-adapter",
+    "ryanluker.vscode-coverage-gutters",
+  ],
+  "unwantedRecommendations": [
+    "ms-vscode.cpptools"
+  ]
+}

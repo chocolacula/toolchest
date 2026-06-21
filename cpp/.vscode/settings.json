@@ -1,0 +1,36 @@
+{
+  "xmake.compileCommandsDirectory": "${workspaceRoot}/build",
+  "xmake.debugConfigType": "codelldb",
+  "xmake.status.alignment": "left",
+  "xmake.status.showXMake": false,
+  "files.associations": {
+    ".clangd": "yaml",
+  },
+  "testMate.cpp.test.runtimeLimit": 60,
+  "testMate.cpp.test.advancedExecutables": [
+    {
+      "pattern": "${workspaceFolder}/build/macosx/arm64/debug/*_test",
+      "runTask": {
+        "before": [
+          "xmake: build tests"
+        ]
+      }
+    }
+  ],
+  "testMate.cpp.debug.configTemplate": {
+    "type": "lldb",
+    "request": "launch",
+    "program": "${exec}",
+    "args": "${argsArray}",
+    "cwd": "${cwd}",
+    "env": "${envObj}",
+    "sourceFileMap": "${sourceFileMapObj}",
+    "preLaunchTask": "xmake: build tests"
+  },
+  "coverage-gutters.coverageReportFileName": "build/coverage/lcov.info",
+  "coverage-gutters.coverageFileNames": [
+    "build/coverage/lcov.info"
+  ],
+  "coverage-gutters.showLineCoverage": true,
+  "coverage-gutters.showRulerCoverage": true,
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug",
+      "type": "xmake",
+      "request": "launch",
+      "target": "", // "" is fallback to current selected
+      "args": [],
+      "stopAtEntry": false,
+      "terminal": "integrated"
+    }
+  ]
+}

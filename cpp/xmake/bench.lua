@@ -14,7 +14,7 @@ rule("bench")
       return
     end
 
-    if not get_config("bench") then
+    if not has_config("bench") then
       target:set("enabled", false)
       return
     end

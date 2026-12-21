@@ -51,6 +51,13 @@ First include - corresponding to current `.cpp` in `""`, blank line.
 Dependencies in `<>`, blank line. Standard dependencies use `<>`, blank line.
 The last is files from the current repo in `""`.
 
+## Check and format with clangd
+
+Never call `clang-tidy` or `clang-format`. Use `clangd.py` from this skill's directory on every file you change:
+
+- `python3 clangd.py format <files>` formats in place.
+- `python3 clangd.py check <files>` prints diagnostics. Exit 0 means clean, 1 means findings, 2 means the check failed.
+
 ## Documentation
 
 Use `///` and Doxygen tags like `@return`, `@ref`, `@arg`, and so on for documentation.

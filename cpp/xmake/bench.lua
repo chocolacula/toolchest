@@ -21,6 +21,7 @@ rule("bench")
 
     target:set("kind", "binary")
     target:set("group", "bench")
+    target:set("default", false)
     target:add("packages", "benchmark")
   end)
 rule_end()

@@ -42,6 +42,10 @@ in the beginning, then public constants, fields, constructors, and methods.
 given class or struct, put *all* its function bodies in one place: either fully
 inline in the header, or all out-of-line in the matching `.cpp`.
 
+**Prefer a reference parameter** Take a pointer only when a reference can't do the job, and state its contract in the `///` comment.
+
+**Return results, not out-parameters** When the call can fail, return `std::optional` or `std::expected`. Use an out-parameter only to reuse the caller's storage.
+
 **Use propper include style** according Google Style selected in `.clang-tidy`:
 First include - corresponding to current `.cpp` in `""`, blank line.
 Dependencies in `<>`, blank line. Standard dependencies use `<>`, blank line.

@@ -1,5 +1,5 @@
 ---
-name: code-docs
+name: doc
 description: Write or review documentation in code and config files (docstrings, doc comments, module docs, config comments). Use whenever adding, editing, or reviewing any of these, including in passing while implementing something.
 ---
 
@@ -43,7 +43,7 @@ Do not name:
 - Internal variables, callbacks, or files the reader cannot see
 
 Describe what it does instead: the outcome, not the mechanism. Do not explain why
-the design is correct; that belongs in design docs. Implementation details may go
+the design is correct. That belongs in design docs. Implementation details may go
 in plain comments, not in documentation. Comments in config files count as
 documentation.
 
@@ -56,7 +56,7 @@ Do not document:
 - Integration examples from your codebase
 - Where a value came from
 - Past or future versions (change history, planned changes)
-- Your decisions or the conversation behind the code; tell the user instead
+- Your decisions or the conversation behind the code (tell the user instead)
 
 Link only to files that are committed and stable in the repository. Never
 reference ignored or generated files (such as AI plans, notes, or scratch files)
@@ -68,7 +68,7 @@ specs) only if they are expected to outlive the code.
 ### Rule 4: Stay Durable
 
 Document what callers can rely on, not what the current implementation happens to
-do. "Sorts in O(N²)" is a guarantee callers plan around; "takes 2 ms" is a
+do. "Sorts in O(N²)" is a guarantee callers plan around. "Takes 2 ms" is a
 measurement that changes with the next upgrade.
 
 **Test by:** Imagining a different implementation with the same guarantees and
@@ -92,7 +92,7 @@ block. Undocumented fields and declarations can stay next to each other.
 
 ```cpp
 struct Connection {
-  // Seconds before an idle connection is closed; 0 disables the timeout.
+  // Seconds before an idle connection is closed, or 0 for no timeout.
   int idle_timeout_;
   int retries_;
   int port_;
@@ -104,6 +104,14 @@ struct Connection {
 
 **Why:** Without blank lines, doc comments and declarations merge visually into
 one block of text that is hard to read. Blank lines split it into logical blocks.
+
+### Rule 7: American English, Plain Punctuation
+
+Use American English wording. Avoid `--` and `;`. Use `-` and `,` respectively,
+or split a sentence into two.
+
+**Why:** One spelling and plain punctuation keep documentation consistent across
+authors and easy to scan.
 
 ## Steps
 
@@ -136,8 +144,9 @@ a single object must not be used concurrently without external synchronization.
 Document only where the code differs:
 
 - Stronger guarantees (safe to call concurrently on the same object)
-- Weaker guarantees (hidden shared state, so even separate objects conflict;
-  read-only calls that mutate internally; calls bound to a specific thread)
+- Weaker guarantees (hidden shared state that makes even separate objects
+  conflict, read-only calls that mutate internally, or calls bound to a
+  specific thread)
 - Reentrancy (unsafe to call again from a callback or recursively)
 - Async behavior (returns before the work completes or defers it)
 - Indirect callbacks (triggers listeners, events, or handlers registered elsewhere)

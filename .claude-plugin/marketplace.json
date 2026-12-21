@@ -1,0 +1,11 @@
+{
+  "name": "toolchest",
+  "owner": { "name": "Maxim Voloshin" },
+  "plugins": [
+    {
+      "name": "tc",
+      "source": "./",
+      "description": "Personal toolchest of coding skills"
+    }
+  ]
+}

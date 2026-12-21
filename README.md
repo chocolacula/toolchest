@@ -18,18 +18,24 @@ code ~/.codex/AGENTS.md
 
 ### Skills
 
-Clone the repository, then link each skill folder into the agent's skills folder.
+For Claude Code, the repository is a local plugin marketplace named `toolchest` with one
+plugin, `tc`. Its skills load as `tc:doc`, `tc:test`, `tc:inc` and `tc:cpp`, so they never
+collide with other skills. Clone the repository, then run in Claude Code with the full path
+to the clone:
+
+```txt
+/plugin marketplace add /path/to/toolchest
+/plugin install tc@toolchest
+```
+
+Claude Code loads the skills from the clone itself, so an edited skill takes effect in the
+next session.
+
+For Codex, link each skill folder into its skills folder.
 
 ```sh
-ln -sfn $(pwd)/skills/code-docs ~/.claude/skills/code-docs
-ln -sfn $(pwd)/skills/inc-x ~/.claude/skills/inc-x
-ln -sfn $(pwd)/skills/testcraft ~/.claude/skills/testcraft
-ln -sfn $(pwd)/skills/cpp ~/.claude/skills/cpp
-
-ln -sfn $(pwd)/skills/code-docs ~/.codex/skills/code-docs
-ln -sfn $(pwd)/skills/inc-x ~/.codex/skills/inc-x
-ln -sfn $(pwd)/skills/testcraft ~/.codex/skills/testcraft
-ln -sfn $(pwd)/skills/cpp ~/.codex/skills/cpp
+mkdir -p ~/.codex/skills
+for s in doc test inc cpp; do ln -sfn $(pwd)/skills/$s ~/.codex/skills/$s; done
 ```
 
 ### Syncing files into projects

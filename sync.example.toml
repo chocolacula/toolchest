@@ -5,7 +5,3 @@ to = ["~/Projects/engine"]
 [xmake]
 files = ["cpp/xmake/*.lua"]
 to = ["~/Projects/engine/xmake"]
-
-[cpp-skill]
-files = ["skills/cpp/**/*"]
-to = ["~/Projects/engine/.claude/skills/cpp"]

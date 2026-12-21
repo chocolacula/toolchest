@@ -1,5 +1,5 @@
 ---
-name: inc-x
+name: inc
 description: Use when the user wants to work incrementally, design before coding, review each change before the next, or make one change at a time; when refactoring, adding modules, or making architectural changes; or when a large piece of work or a list of features has to be split into small plans that are approved one by one, including alongside superpowers brainstorming and planning skills.
 ---
 

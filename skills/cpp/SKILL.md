@@ -56,7 +56,7 @@ The last is files from the current repo in `""`.
 Never call `clang-tidy` or `clang-format`. Use `clangd.py` from this skill's directory on every file you change:
 
 - `python3 clangd.py format <files>` formats in place.
-- `python3 clangd.py check <files>` prints diagnostics. Exit 0 means clean, 1 means findings, 2 means the check failed.
+- `python3 clangd.py check <files>` prints diagnostics. Exit 0 means clean, 1 means findings, 2 means the check failed. Add `-v` when a check name alone doesn't tell you what to fix.
 
 ## Documentation
 

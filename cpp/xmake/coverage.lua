@@ -22,6 +22,7 @@ rule("coverage")
     -- source at -O0. This overrides the mode, coverage is the stronger request.
     target:set("optimize", "none")
     target:set("symbols", "debug")
+
     -- Coverage data goes to build/coverage, not to default.profraw in the current directory.
     local profile = path.join(os.projectdir(), get_config("builddir") or "build", "coverage",
       "%m.profraw")

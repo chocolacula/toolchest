@@ -14,7 +14,7 @@ If a project lacks `xmake/*.lua`, ask the user to sync it before using the comma
 below; do not write these files yourself. Do not edit them in the project: changes
 go into toolchest.
 
-**Configure with `xmake preset dev|fuzz|release`** not with `xmake f --flag`.
+**Configure with `xmake preset dev|tsan|fuzz|release`** not with `xmake f --flag`.
 A preset pins every option, a bare flag leaves the rest at whatever was set
 before. If you change the configuration, restore what you found in the same turn.
 
